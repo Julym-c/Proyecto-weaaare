@@ -1,0 +1,558 @@
+
+/* ==============================
+   1. LIGHT MODE
+   ============================== */
+
+:root,
+[data-theme="light"] {
+
+  color-scheme: light;
+
+  --color-primary: #E34D5F;
+  --color-primary-dark: #B92C43;
+  --color-primary-hover: #8E2037;
+
+  --color-focus: #7A1830;
+
+  --color-text: #292929;
+  --color-text-secondary: #535353;
+
+  --color-background: #FFFFFF;
+  --color-surface: #FFF8F6;
+  --color-surface-raised: #FFFFFF;
+
+  --color-border: #D8D8D8;
+
+  --color-button-text: #FFFFFF;
+
+  --font-family: Arial, Helvetica, sans-serif;
+
+  --content-width: 1120px;
+  --radius-card: 20px;
+  --radius-button: 12px;
+}
+
+/* ==============================
+   2. DARK MODE
+   ============================== */
+
+[data-theme="dark"] {
+
+  color-scheme: dark;
+
+  --color-primary: #FF8C9A;
+  --color-primary-dark: #FF8C9A;
+  --color-primary-hover: #FFB2BC;
+
+  --color-focus: #FFB2BC;
+
+  --color-text: #F5F1F2;
+  --color-text-secondary: #C8C3C7;
+
+  --color-background: #18171B;
+  --color-surface: #242228;
+  --color-surface-raised: #302C33;
+
+  --color-border: #5A535C;
+
+  --color-button-text: #29141A;
+}
+
+/* ==============================
+   3. RESET Y BASE
+   ============================== */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 2rem;
+}
+
+body {
+  margin: 0;
+
+  font-family: var(--font-family);
+  font-size: 1rem;
+  line-height: 1.7;
+
+  color: var(--color-text);
+  background: var(--color-background);
+
+  transition: background-color 0.2s ease,
+              color 0.2s ease;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--color-primary-dark);
+}
+
+/* ==============================
+   4. CONTENEDOR
+   ============================== */
+
+.container {
+  width: min(100% - 2rem, var(--content-width));
+  margin-inline: auto;
+}
+
+/* ==============================
+   5. FOCO
+   ============================== */
+
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.skip-link {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+
+  z-index: 100;
+
+  padding: 0.75rem 1rem;
+
+  color: #FFFFFF;
+  background: #B92C43;
+
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/* ==============================
+   6. HEADER
+   ============================== */
+
+.site-header {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.header-content {
+  min-height: 80px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 1.5rem;
+}
+
+.brand {
+  font-size: 1.25rem;
+  font-weight: 700;
+
+  text-decoration: none;
+  color: var(--color-primary-dark);
+}
+
+.nav-list {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 1.5rem;
+
+  padding: 0;
+  margin: 0;
+
+  list-style: none;
+}
+
+.nav-list a {
+  color: var(--color-text);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.nav-list a:hover {
+  color: var(--color-primary-dark);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+/* ==============================
+   7. SELECTOR DE TEMA
+   ============================== */
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 0.5rem;
+
+  min-height: 44px;
+  padding: 0.5rem 0.5rem;
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-button);
+
+  color: var(--color-text);
+  background: var(--color-surface-raised);
+
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  border-color: var(--color-primary-dark);
+  background: var(--color-surface);
+}
+
+.theme-toggle svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* ==============================
+   8. HERO
+   ============================== */
+
+.hero {
+  padding-block: clamp(5rem, 12vw, 9rem);
+}
+
+.eyebrow {
+  margin: 0 0 1rem;
+
+  color: var(--color-primary-dark);
+
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.hero h2 {
+  max-width: 850px;
+
+  margin: 0;
+
+  font-size: clamp(2.5rem, 7vw, 5rem);
+  line-height: 1.12;
+  letter-spacing: -0.04em;
+}
+
+.hero-description {
+  max-width: 650px;
+
+  margin-block: 1.5rem 2rem;
+
+  color: var(--color-text-secondary);
+
+  font-size: clamp(1.125rem, 2vw, 1.25rem);
+}
+
+/* ==============================
+   9. BOTÓN PRINCIPAL
+   ============================== */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 0.75rem;
+
+  min-height: 48px;
+  padding: 0.75rem 1.25rem;
+
+  border: 2px solid transparent;
+  border-radius: var(--radius-button);
+
+  font: inherit;
+  font-weight: 700;
+
+  text-decoration: none;
+
+  transition: background-color 0.2s ease,
+              color 0.2s ease;
+}
+
+.button svg {
+  width: 20px;
+  height: 20px;
+}
+
+.button-primary {
+  background: var(--color-primary-dark);
+  color: var(--color-button-text);
+}
+
+.button-primary:hover {
+  background: var(--color-primary-hover);
+}
+
+/* ==============================
+   10. PROYECTOS
+   ============================== */
+
+.projects {
+  padding-block: 5rem;
+}
+
+.section-heading {
+  max-width: 700px;
+  margin-bottom: 3rem;
+}
+
+.section-heading h2,
+.about h2 {
+  margin: 0;
+
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+
+.section-heading > p:last-child {
+  color: var(--color-text-secondary);
+}
+
+.project-list {
+  display: grid;
+
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  gap: 1.5rem;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+
+  gap: 1.5rem;
+
+  padding: 2rem;
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+
+  background: var(--color-surface-raised);
+
+  transition: border-color 0.2s ease,
+              transform 0.2s ease;
+}
+
+.project-card:hover {
+  border-color: var(--color-primary-dark);
+  transform: translateY(-4px);
+}
+
+.project-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 48px;
+  min-height: 48px;
+
+  border-radius: 12px;
+
+  background: var(--color-surface);
+  color: var(--color-primary-dark);
+
+  font-weight: 700;
+}
+
+.project-content h3 {
+  margin: 0 0 1rem;
+
+  font-size: 1.5rem;
+  line-height: 1.35;
+}
+
+.project-content p {
+  color: var(--color-text-secondary);
+}
+
+.project-link {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+
+  gap: 0.5rem;
+
+  margin-top: 1rem;
+
+  font-weight: 700;
+  text-underline-offset: 0.25em;
+}
+
+.project-link:hover {
+  color: var(--color-primary-hover);
+}
+
+.project-link svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* ==============================
+   11. SOBRE MI ENFOQUE
+   ============================== */
+
+.about {
+  padding-block: 5rem;
+}
+
+.about h2 {
+  max-width: 750px;
+}
+
+.about > p:last-child {
+  max-width: 700px;
+
+  color: var(--color-text-secondary);
+}
+
+/* ==============================
+   12. FOOTER
+   ============================== */
+
+.site-footer {
+  margin-top: 4rem;
+  padding-block: 4rem;
+
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+}
+
+.footer-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 1.5rem;
+
+  text-align: center;
+}
+
+.footer-content p {
+  margin: 0;
+  color: var(--color-text-secondary);
+}
+
+.copyright {
+  font-size: 0.875rem;
+}
+
+.footer-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: fit-content;
+  max-width: 100%;
+}
+
+.footer-logo img {
+  display: block;
+  width: 160px;
+  height: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+/* Adaptación para dispositivos móviles */
+@media (max-width: 480px) {
+  .footer-logo img {
+    width: 130px;
+  }
+}
+
+/* ==============================
+   13. RESPONSIVE
+   ============================== */
+
+@media (max-width: 800px) {
+
+  .project-list {
+    grid-template-columns: 1fr;
+  }
+
+  .project-card {
+    padding: 1.5rem;
+  }
+
+  .hero {
+    padding-block: 5rem;
+  }
+
+}
+
+@media (max-width: 600px) {
+
+  .header-content {
+    flex-wrap: wrap;
+    padding-block: 1.25rem;
+  }
+
+  .header-content nav {
+    order: 3;
+    width: 100%;
+  }
+
+  .nav-list {
+    gap: 1rem;
+  }
+
+  .theme-toggle {
+    margin-left: auto;
+  }
+
+  .hero h2 {
+    font-size: 2.5rem;
+  }
+
+  .projects,
+  .about {
+    padding-block: 3rem;
+  }
+
+}
+
+@media (max-width: 380px) {
+
+  .theme-toggle .theme-label {
+    display: none;
+  }
+
+}
+
+/* ==============================
+   14. REDUCCIÓN DE MOVIMIENTO
+   ============================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .project-card:hover {
+    transform: none;
+  }
+
+}

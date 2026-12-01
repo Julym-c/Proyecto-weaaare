@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Portafolio de diseño UX/UI, producto digital y accesibilidad.">
+
+    <title>Portafolio | UX/UI Designer</title>
+
+    <!-- Detectar tema antes de renderizar -->
+    <script>
+        (() => {
+            const savedTheme = localStorage.getItem('portfolio-theme');
+            const systemDark = window.matchMedia(
+                '(prefers-color-scheme: dark)'
+            ).matches;
+
+            const theme = savedTheme || (systemDark ? 'dark' : 'light');
+
+            document.documentElement.setAttribute('data-theme', theme);
+        })();
+    </script>
+
+    <link rel="stylesheet" href="estilos.css">
+
+    <!-- Biblioteca de iconos Lucide -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <a class="skip-link" href="#contenido">
+    <!--Saltar al contenido principal-->
+    </a>
+
+    <header class="site-header">
+        <div class="container header-content">
+
+            <a class="brand" href="#inicio">
+                July Muñoz
+            </a>
+
+            <nav aria-label="Navegación principal">
+                <ul class="nav-list">
+                    <li>
+                        <a href="#proyectos">Proyectos</a>
+                    </li>
+                    <li>
+                        <a href="#sobre-mi">Sobre mi enfoque</a>
+                    </li>
+                </ul>
+            </nav>
+
+            <!-- Selector de tema -->
+            <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Activar modo oscuro">
+                <span class="theme-icon" aria-hidden="true">
+                    <i data-lucide="moon"></i>
+                </span>
+                <span class="theme-label">Modo oscuro</span>
+            </button>
+
+        </div>
+    </header>
+
+    <main id="contenido">
+
+        <!-- Presentación -->
+        <section class="hero container" id="inicio" aria-labelledby="titulo-principal">
+
+            <h1 class="eyebrow">
+                UX/UI Designer · Product Design
+            </h1>
+
+            <h2 id="titulo-principal">
+                Diseño experiencias digitales que conectan personas y productos.
+            </h2>
+
+            <p class="hero-description">
+                Transformo necesidades complejas en experiencias intuitivas,
+                accesibles y funcionales, donde cada detalle tiene un propósito.
+            </p>
+
+            <a class="button button-primary" href="#proyectos">
+                <span>Explorar proyectos</span>
+                <i data-lucide="arrow-down" aria-hidden="true"></i>
+            </a>
+
+        </section>
+
+        <!-- Proyectos -->
+        <section class="projects container" id="proyectos" aria-labelledby="titulo-proyectos">
+
+            <div class="section-heading">
+                <p class="eyebrow">Mi trabajo</p>
+
+                <h2 id="titulo-proyectos">
+                    Proyectos seleccionados
+                </h2>
+
+                <p>
+                    Algunas experiencias en las que el diseño, la investigación
+                    y la accesibilidad se encuentran.
+                </p>
+            </div>
+
+            <div class="project-list">
+
+                <article class="project-card">
+
+                    <div class="project-number" aria-hidden="true">
+                        01
+                    </div>
+
+                    <div class="project-content">
+
+                        <h3>Gestión de contratos de energía</h3>
+
+                        <p>
+                            Diseño de una plataforma que facilita la gestión de
+                            información y procesos relacionados con contratos
+                            del sector energético.
+                        </p>
+
+                        <a class="project-link" href="/proyectos/energia">
+                            <span>Conocer el proyecto</span>
+                            <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+                        </a>
+
+                    </div>
+                </article>
+
+                <article class="project-card">
+
+                    <div class="project-number" aria-hidden="true">
+                        02
+                    </div>
+
+                    <div class="project-content">
+
+                        <h3>Experiencias digitales para la salud</h3>
+
+                        <p>
+                            Diseño de experiencias digitales orientadas a mejorar
+                            la interacción con servicios de salud y la gestión
+                            de información de pacientes.
+                        </p>
+
+                        <a class="project-link" href="/proyectos/salud">
+                            <span>Conocer el proyecto</span>
+                            <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+                        </a>
+
+                    </div>
+                </article>
+
+                <article class="project-card">
+
+                    <div class="project-number" aria-hidden="true">
+                        03
+                    </div>
+
+                    <div class="project-content">
+
+                        <h3>Diseño de productos intuitivos</h3>
+
+                        <p>
+                            Creación y evolución de interfaces y sistemas de diseño
+                            que permiten construir experiencias coherentes,
+                            escalables y accesibles.
+                        </p>
+
+                        <a class="project-link" href="/proyectos/producto">
+                            <span>Conocer el proyecto</span>
+                            <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+                        </a>
+
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- Enfoque -->
+        <section class="about container" id="sobre-mi" aria-labelledby="titulo-enfoque">
+
+            <p class="eyebrow">Mi enfoque</p>
+
+            <h2 id="titulo-enfoque">
+                Diseñar para las personas, sin dejar a nadie atrás.
+            </h2>
+
+            <p>
+                Creo en el diseño como una herramienta para simplificar,
+                conectar y generar valor. La accesibilidad, la consistencia
+                y la comprensión de las necesidades de las personas
+                hacen parte de cada decisión de diseño.
+            </p>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+
+        <div class="container footer-content">
+
+            <a class="footer-logo" href="#inicio" aria-label="Portafolio, volver al inicio">
+                <img src="assets/Logo.png" alt="" width="160" height="48" />
+            </a>
+
+            <p>
+                Diseñado con intención, pensado para todos.
+            </p>
+
+            <p class="copyright">
+                &copy; 2026. Portafolio de diseño UX/UI.
+            </p>
+
+        </div>
+
+    </footer>
+
+</body>
+
+</html>
