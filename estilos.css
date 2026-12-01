@@ -119,22 +119,36 @@ a {
 }
 
 .skip-link {
-  position: absolute;
+  position: fixed;
   top: 1rem;
   left: 1rem;
 
-  z-index: 100;
+  z-index: 2000;
+
+  display: inline-block;
 
   padding: 0.75rem 1rem;
 
   color: #FFFFFF;
   background: #B92C43;
 
-  transform: translateY(-200%);
+  font-weight: 700;
+  text-decoration: none;
+
+  border-radius: 8px;
+
+  transform: translateY(calc(-100% - 2rem));
 }
 
-.skip-link:focus {
-  transform: translateY(0);
+.skip-link:focus-visible {
+  transform: translateY(0);     
+
+  outline: 3px solid var(--color-focus);
+  outline-offset: 4px;
+}
+
+#contenido {
+  scroll-margin-top: 100px;
 }
 
 /* ==============================
